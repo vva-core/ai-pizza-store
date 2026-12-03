@@ -1,0 +1,21 @@
+{
+  "name": "pizza-store",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AI-driven pizza store: Vue storefront + .NET API + Claude ordering agent",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "graph": "nx graph",
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint"
+  },
+  "devDependencies": {
+    "@nx/js": "24.1.0",
+    "nx": "24.1.0"
+  },
+  "engines": {
+    "node": ">=22",
+    "bun": ">=1.4"
+  }
+}
