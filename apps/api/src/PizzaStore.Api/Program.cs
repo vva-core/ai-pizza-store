@@ -1,3 +1,5 @@
+using PizzaStore.Contracts.Health;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
@@ -9,7 +11,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
-    .WithName("Health");
+app.MapGet("/health", () => Results.Ok(new HealthResponse("ok")))
+    .WithName("Health")
+    .Produces<HealthResponse>();
 
 app.Run();

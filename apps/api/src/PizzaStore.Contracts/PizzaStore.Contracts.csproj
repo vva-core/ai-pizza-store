@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Request/response types shared by Api, Mcp and (via openapi.json) TypeScript.
+       Must not reference any other PizzaStore project. -->
+
+</Project>

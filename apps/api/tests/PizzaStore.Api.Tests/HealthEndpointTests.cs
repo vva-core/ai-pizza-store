@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using PizzaStore.Contracts.Health;
 
 namespace PizzaStore.Api.Tests;
 
@@ -18,6 +19,4 @@ public class HealthEndpointTests(WebApplicationFactory<Program> factory)
         var body = await response.Content.ReadFromJsonAsync<HealthResponse>();
         Assert.Equal("ok", body?.Status);
     }
-
-    private sealed record HealthResponse(string Status);
 }
