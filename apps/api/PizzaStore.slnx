@@ -2,6 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/PizzaStore.Api/PizzaStore.Api.csproj" />
     <Project Path="src/PizzaStore.Contracts/PizzaStore.Contracts.csproj" />
+    <Project Path="src/PizzaStore.Core/PizzaStore.Core.csproj" />
+    <Project Path="src/PizzaStore.Data/PizzaStore.Data.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PizzaStore.Api.Tests/PizzaStore.Api.Tests.csproj" />

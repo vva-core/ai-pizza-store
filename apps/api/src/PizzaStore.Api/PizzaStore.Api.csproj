@@ -12,6 +12,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PizzaStore.Contracts\PizzaStore.Contracts.csproj" />
+    <ProjectReference Include="..\PizzaStore.Core\PizzaStore.Core.csproj" />
+    <ProjectReference Include="..\PizzaStore.Data\PizzaStore.Data.csproj" />
   </ItemGroup>
 
 </Project>
