@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "web",
+  "projectType": "application",
+  "sourceRoot": "apps/web/src",
+  "implicitDependencies": ["api-client"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "cache": false,
+      "dependsOn": ["api-client:generate"],
+      "options": {
+        "cwd": "apps/web",
+        "command": "vite"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["api-client:generate"],
+      "outputs": ["{projectRoot}/dist"],
+      "options": {
+        "cwd": "apps/web",
+        "command": "vite build"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["api-client:generate"],
+      "options": {
+        "cwd": "apps/web",
+        "command": "vue-tsc --build"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["api-client:generate"],
+      "options": {
+        "cwd": "apps/web",
+        "command": "vitest run"
+      }
+    }
+  }
+}
