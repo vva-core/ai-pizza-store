@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Services and domain rules. Endpoints and MCP tools never hold business logic.
+       May reference Contracts and Data only. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PizzaStore.Contracts\PizzaStore.Contracts.csproj" />
+    <ProjectReference Include="..\PizzaStore.Data\PizzaStore.Data.csproj" />
+  </ItemGroup>
+
+</Project>

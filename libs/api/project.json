@@ -1,0 +1,38 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "api-client",
+  "projectType": "library",
+  "sourceRoot": "libs/api/src",
+  "targets": {
+    "generate": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["api:build"],
+      "inputs": ["{workspaceRoot}/apps/api/openapi.json", "{projectRoot}/orval.config.ts"],
+      "outputs": ["{projectRoot}/src/generated/schema.d.ts", "{projectRoot}/src/generated/zod.ts"],
+      "options": {
+        "cwd": "libs/api",
+        "commands": [
+          "openapi-typescript ../../apps/api/openapi.json -o src/generated/schema.d.ts",
+          "orval --config orval.config.ts"
+        ],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generate"],
+      "options": {
+        "cwd": "libs/api",
+        "command": "tsc --noEmit -p tsconfig.json"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["generate"],
+      "options": {
+        "cwd": "libs/api",
+        "command": "bun test"
+      }
+    }
+  }
+}
