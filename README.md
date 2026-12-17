@@ -1,13 +1,13 @@
 # Pizza Store
 
-An AI-driven pizza store. Customers order through a chat widget, and Claude takes the order and the delivery address and places it.
+An AI-driven pizza store. Customers order through a chat widget, and an AI assistant takes the order and the delivery address and places it.
 
 ## Stack
 - **Monorepo:** Nx 24, Bun as the package manager
 - **API:** .NET 10 (ASP.NET Core), EF Core + Npgsql
 - **DB:** PostgreSQL
 - **Web:** Vue 3 + Vite, Vue Router, Pinia, Tailwind CSS v4, Vitest
-- **AI:** Claude (Anthropic Messages API, tool use)
+- **AI:** Google Gemini through `IChatClient` (Microsoft.Extensions.AI)
 
 ## Layout
 ```

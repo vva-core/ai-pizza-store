@@ -2,7 +2,7 @@
   "name": "pizza-store",
   "version": "0.0.0",
   "private": true,
-  "description": "AI-driven pizza store: Vue storefront + .NET API + Claude ordering agent",
+  "description": "AI-driven pizza store: Vue storefront + .NET API + AI ordering agent",
   "packageManager": "bun@1.4.5",
   "scripts": {
     "graph": "nx graph",
