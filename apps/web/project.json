@@ -18,6 +18,7 @@
     "build": {
       "executor": "nx:run-commands",
       "dependsOn": ["api-client:generate"],
+      "inputs": ["default", "^production", { "dependentTasksOutputFiles": "**/generated/*.ts" }],
       "outputs": ["{projectRoot}/dist"],
       "options": {
         "cwd": "apps/web",
@@ -35,6 +36,7 @@
     "test": {
       "executor": "nx:run-commands",
       "dependsOn": ["api-client:generate"],
+      "inputs": ["default", "^production", { "dependentTasksOutputFiles": "**/generated/*.ts" }],
       "options": {
         "cwd": "apps/web",
         "command": "vitest run"

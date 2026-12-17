@@ -10,7 +10,7 @@
       "outputs": ["{projectRoot}/openapi.json"],
       "options": {
         "cwd": "apps/api",
-        "command": "dotnet build PizzaStore.slnx -c Release"
+        "command": "rm -f src/PizzaStore.Api/obj/PizzaStore.Api.OpenApiFiles.cache && dotnet build PizzaStore.slnx -c Release"
       }
     },
     "serve": {
