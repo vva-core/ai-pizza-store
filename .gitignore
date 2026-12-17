@@ -21,3 +21,6 @@ obj/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Generated from apps/api/openapi.json by `nx run api-client:generate` (runs before web serve/build/typecheck/test)
+libs/api/src/generated/

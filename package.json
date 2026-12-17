@@ -9,7 +9,8 @@
     "dev": "nx run-many -t serve -p api web",
     "build": "nx run-many -t build",
     "test": "nx run-many -t test",
-    "lint": "nx run-many -t lint"
+    "lint": "nx run-many -t lint",
+    "check:contracts": "nx run web:typecheck && git diff --exit-code apps/api/openapi.json"
   },
   "devDependencies": {
     "@nx/js": "24.1.0",
