@@ -89,7 +89,7 @@
         "properties": {
           "reply": {
             "type": "string",
-            "description": "Claude's reply to the customer's message"
+            "description": "The assistant's reply to the customer's message"
           }
         }
       },

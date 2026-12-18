@@ -22,7 +22,7 @@
 ## Review Focus
 1. **A forbidden project reference added later** (for example Mcp → Core). The architecture test must fail. Owned by Task 1.
 2. **A contract changed without regenerating.** `bun run check:contracts` must exit non-zero. Owned by Task 3.
-3. **The API is down while Claude calls an MCP tool.** The tool returns a readable error result instead of the server crashing. Owned by Task 4.
+3. **The API is down while the AI assistant calls an MCP tool.** The tool returns a readable error result instead of the server crashing. Owned by Task 4.
 4. **The spec is non-deterministic** (machine paths or timestamps in `openapi.json`), so `check:contracts` fails on a clean tree. Build twice and diff. Owned by Task 2.
 5. **A missing `[Description]` on a contract property.** The text must appear in `openapi.json` as `description`. Owned by Task 2.
 

@@ -4,7 +4,7 @@ Date: 2026-12-03 · Status: approved in conversation
 
 ## Intent
 
-Customers order pizza by chatting with Claude. Claude uses an **MCP server**. The MCP server asks the user follow-up questions through its tool definitions and calls the **.NET REST API**. The Vue storefront calls the same API. Request and response types must have **one source of truth**, used by the backend, the frontend and the AI side.
+Customers order pizza by chatting with an AI assistant. The assistant uses an **MCP server**. The MCP server asks the user follow-up questions through its tool definitions and calls the **.NET REST API**. The Vue storefront calls the same API. Request and response types must have **one source of truth**, used by the backend, the frontend and the AI side.
 
 ## Goals
 
@@ -17,7 +17,7 @@ Customers order pizza by chatting with Claude. Claude uses an **MCP server**. Th
 
 - Domain features (menu, orders), EF Core entities, Postgres. These are separate later steps.
 - The Vue app itself. `libs/api-client` is built now, and the web app consumes it later.
-- Hosting the Claude conversation (the chat backend). That is a later step.
+- Hosting the AI conversation (the chat backend). That is a later step.
 
 ## Anti-goals
 
@@ -38,7 +38,7 @@ Customers order pizza by chatting with Claude. Claude uses an **MCP server**. Th
 
 | Project                | Holds                                                                 | References                                   |
 | ---------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
-| `PizzaStore.Contracts` | DTO records with `[Description]` text (read by OpenAPI and by Claude) | none                                         |
+| `PizzaStore.Contracts` | DTO records with `[Description]` text (read by OpenAPI and by the AI assistant) | none                                         |
 | `PizzaStore.Core`      | services, domain rules                                                | Contracts, Data                              |
 | `PizzaStore.Data`      | EF Core DbContext, entities, migrations (empty for now)               | none                                         |
 | `PizzaStore.Api`       | minimal-API endpoints only (HTTP ↔ services), composition root        | Contracts, Core, Data (DI registration only) |
@@ -61,8 +61,8 @@ Contracts ─▶ Api build writes apps/api/openapi.json (committed)
 
 ### MCP server
 
-- It uses the official MCP C# SDK with HTTP transport, so a backend-hosted Claude conversation can reach it. It runs on its own port.
-- Its tools take and return Contracts types. Required inputs plus their `[Description]` text are what make Claude ask follow-up questions.
+- It uses the official MCP C# SDK with HTTP transport, so a backend-hosted AI conversation can reach it. It runs on its own port.
+- Its tools take and return Contracts types. Required inputs plus their `[Description]` text are what make the assistant ask follow-up questions.
 - In this base step it offers a single tool that calls `GET /health`, to prove the MCP → API path works.
 
 ## Left to the builder
