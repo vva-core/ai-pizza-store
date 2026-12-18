@@ -19,3 +19,4 @@ The C# records in `PizzaStore.Contracts` are the single source of truth for API 
 - A new API endpoint also needs a `defineEndpoint` entry under `libs/api/src/api/endpoints/`.
 - Put `[Description]` on contract properties. It ends up in the OpenAPI spec and is what the AI assistant will read.
 - No git hooks (husky, lefthook, pre-commit). Drift is to be enforced in CI with `bun run check:contracts`.
+- When Claude runs `git commit`, the Claude Code hook `.claude/hooks/check-contracts.sh` runs `check:contracts`, stages the regenerated spec if it drifted, and blocks the commit on type errors. It covers only Claude's commits; CI stays the gate.
